@@ -7,6 +7,7 @@ const VIDEO_MP4 = '/africagua-intro.mp4';
 const POSTER = '/africagua-intro-poster.jpg';
 
 const DISSOLVE_MS = 1400; // duración del difuminado final
+const EARLY_S = 1; // el difuminado empieza este tiempo antes de que acabe el vídeo (cola de agua en calma)
 const STILL_MS = 1800; // si el vídeo no puede reproducirse, tiempo con la imagen fija
 const MAX_WAIT_MS = 9000; // red de seguridad: la web nunca queda tapada
 
@@ -60,6 +61,17 @@ export default function IntroAnimation() {
   const [videoFailed, setVideoFailed] = useState(false);
 
   const finish = useCallback(() => setDissolving(true), []);
+  const earlyTimer = useRef<number>();
+
+  // Empieza a difuminar EARLY_S antes del final; el vídeo sigue en marcha mientras se desvanece
+  const handleTimeUpdate = useCallback(() => {
+    const video = videoRef.current;
+    if (!video || earlyTimer.current !== undefined || !isFinite(video.duration)) return;
+    const untilDissolve = video.duration - EARLY_S - video.currentTime;
+    if (untilDissolve <= 0.5) {
+      earlyTimer.current = window.setTimeout(finish, Math.max(0, untilDissolve * 1000));
+    }
+  }, [finish]);
 
   // Bloquea el scroll mientras dura la intro y arranca el vídeo
   useEffect(() => {
@@ -80,6 +92,8 @@ export default function IntroAnimation() {
 
     return () => {
       window.clearTimeout(safety);
+      window.clearTimeout(earlyTimer.current);
+      earlyTimer.current = undefined;
       document.body.style.overflow = previousOverflow;
     };
   }, [finish]);
@@ -120,6 +134,7 @@ export default function IntroAnimation() {
           playsInline
           preload="auto"
           disablePictureInPicture
+          onTimeUpdate={handleTimeUpdate}
           onEnded={finish}
           onError={() => setVideoFailed(true)}
         >

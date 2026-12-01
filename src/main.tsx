@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
 import './i18n';
 import './index.css';
+import IntroAnimation from './components/IntroAnimation';
 
 // PWA registration
 if ('serviceWorker' in navigator) {
@@ -26,7 +27,10 @@ if (!rootElement) {
 try {
   createRoot(rootElement).render(
     <StrictMode>
-      <App />
+      <>
+        <IntroAnimation />
+        <App />
+      </>
     </StrictMode>
   );
 } catch (error) {

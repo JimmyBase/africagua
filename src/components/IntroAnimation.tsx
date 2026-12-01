@@ -124,7 +124,8 @@ export default function IntroAnimation() {
           onError={() => setVideoFailed(true)}
         >
           <source src={VIDEO_WEBM} type="video/webm" />
-          <source src={VIDEO_MP4} type="video/mp4" />
+          {/* si ningún formato carga, el error llega en la última fuente */}
+          <source src={VIDEO_MP4} type="video/mp4" onError={() => setVideoFailed(true)} />
         </video>
       )}
     </div>

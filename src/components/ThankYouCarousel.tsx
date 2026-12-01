@@ -9,11 +9,11 @@ const ThankYouCarousel = () => {
 
   const images = [
     {
-      src: '/363_1.jpg',
+      src: '/363 (1).jpg',
       alt: 'Africagua 2025 - International participants with flags'
     },
     {
-      src: '/368_1.jpg',
+      src: '/368 (1).jpg',
       alt: 'Africagua 2025 - Partnership and collaboration handshake'
     },
     {

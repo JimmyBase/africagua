@@ -26,7 +26,6 @@ import MemoriaPage from './components/MemoriaPage';
 import Avatar from './components/Avatar';
 import ThankYouCarousel from './components/ThankYouCarousel';
 import PhotoSlideshow from './components/PhotoSlideshow';
-import IntroAnimation from './components/IntroAnimation';
 import { YearProvider, useYear } from './contexts/YearContext';
 
 function MainContent() {
@@ -224,7 +223,6 @@ function AppRoutes() {
 function App() {
   return (
     <ErrorBoundary>
-      <IntroAnimation />
       <YearProvider>
         <Router>
           <AppRoutes />
